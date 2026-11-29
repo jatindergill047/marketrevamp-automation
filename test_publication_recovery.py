@@ -23,3 +23,15 @@ class RecoveryTests(unittest.TestCase):
         weekend = datetime(2026, 11, 22, 20, tzinfo=ZoneInfo("America/Toronto"))
         self.assertEqual(decision({}, "carousel", weekend), "skip")
         self.assertEqual(decision({}, "reel", weekend), "recover")
+
+    def test_exact_persistence_marker(self):
+        now = datetime(2026, 11, 27, 20, tzinfo=ZoneInfo("America/Toronto"))
+        marker = {"status": "test", "note": "GitHub history persistence verified"}
+        for kind in ("reel", "carousel"):
+            self.assertEqual(decision({"persistence-test": marker}, kind, now), "recover")
+            self.assertEqual(decision({"unknown": marker}, kind, now), "blocked")
+            self.assertEqual(decision({"persistence-test": dict(marker, instagram_media_id="123")}, kind, now), "blocked")
+            pending = dict(status="pending", toronto_date="2026-11-27", media_kind=kind)
+            self.assertEqual(decision({"persistence-test": marker, "p": pending}, kind, now), "blocked")
+            published = dict(pending, status="published", instagram_media_id="123", instagram_readback_verified=True)
+            self.assertEqual(decision({"persistence-test": marker, "p": published}, kind, now), "skip")
