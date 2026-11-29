@@ -16,7 +16,12 @@ def decision(history, kind, now):
         return "skip"
     today = local.date().isoformat()
     matches = []
-    for entry in history.values():
+    for key, entry in history.items():
+        # Only the exact legacy non-publication persistence sentinel is exempt.
+        if key == "persistence-test" and entry == {
+            "status": "test", "note": "GitHub history persistence verified"
+        }:
+            continue
         if not isinstance(entry, dict) or not entry.get("toronto_date"):
             return "blocked"
         if entry.get("media_kind", "carousel") != kind:
