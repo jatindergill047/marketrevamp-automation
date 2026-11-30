@@ -218,7 +218,7 @@ def screen_summary(summary, article_text, headline=""):
 
 def select_usable(candidates, infer_category, extract, summarize,
                   min_words=30, max_words=90, require_quote=False,
-                  story_guard=None):
+                  story_guard=None, diagnostics=None, publication_kind="carousel"):
     """Return seven source-screened stories; optionally require a direct quote.
 
     Under the one-time quote-first opt-in, scan up to twelve additional
@@ -226,6 +226,21 @@ def select_usable(candidates, infer_category, extract, summarize,
     are not quotable. Never weaken the article integrity requirements.
     """
     from quote_cards import best_quote
+    if publication_kind not in ("carousel", "reel"):
+        raise ValueError("Unsupported source-selection publication kind")
+    if diagnostics is not None and not isinstance(diagnostics, dict):
+        raise TypeError("Diagnostics must be a dictionary")
+    if diagnostics is not None:
+        diagnostics["candidate_count"] = len(candidates)
+        diagnostics["rejected_by_reason"] = {}
+        diagnostics["attempted_count"] = 0
+        diagnostics["selected_count"] = 0
+
+    def rejected(reason):
+        if diagnostics is not None:
+            reasons = diagnostics["rejected_by_reason"]
+            reasons[reason] = reasons.get(reason, 0) + 1
+
     pending = prioritize_diversity(candidates, infer_category)
     # Apply a publisher cap when the candidate pool actually has alternatives.
     # Preserve the seven-story fail-closed contract for thin-source days.
@@ -250,24 +265,35 @@ def select_usable(candidates, infer_category, extract, summarize,
         # Re-prioritize missing categories after any failed extraction.
         choice = next((s for s in pending if infer_category(s) not in used_categories), pending[0])
         pending.remove(choice)
-        if choice["url"] in attempted or is_repeat_event(choice, selected):
+        if choice["url"] in attempted:
+            rejected("repeated_url")
+            continue
+        if is_repeat_event(choice, selected):
+            rejected("overlapping_event")
             continue
         domain = source_domain(choice["url"])
         if domain_counts.get(domain, 0) >= per_domain_cap:
+            rejected("publisher_diversity_cap")
             continue
         attempted.add(choice["url"])
+        if diagnostics is not None:
+            diagnostics["attempted_count"] += 1
         screening = source_screen(choice, candidates)
         if not screening["screening_passed"]:
+            rejected("unconfirmed_speculative_report")
             continue
         text = extract(choice["url"])
         if not text or not text.strip():
+            rejected("publisher_article_unavailable")
             continue
         summary = summarize(text, headline=choice["title"])
         count = len(summary.split())
         if not min_words <= count <= max_words:
+            rejected("incomplete_source_summary")
             continue
         quality = screen_summary(summary, text, headline=choice["title"])
         if not quality["passed"]:
+            rejected(str(quality.get("reason") or "source_summary_quality"))
             continue
         story = dict(choice)
         story["selected_category"] = infer_category(story)
@@ -281,6 +307,7 @@ def select_usable(candidates, infer_category, extract, summarize,
         story["source_domain"] = source_domain(story["url"])
         story.update(screening)
         if story_guard is not None and not story_guard(story, selected):
+            rejected("reel_topic_or_event_guard")
             continue
         has_quote = bool(best_quote(text, story["title"])) if require_quote else False
         if searching_backup:
@@ -302,10 +329,12 @@ def select_usable(candidates, infer_category, extract, summarize,
         domain_counts[domain] = domain_counts.get(domain, 0) + 1
         quote_found = quote_found or has_quote
 
+    if diagnostics is not None:
+        diagnostics["selected_count"] = len(selected)
     if len(selected) != CAROUSEL_SIZE:
         raise RuntimeError(
             f"Only {len(selected)} fresh, distinct, usable articles available; "
-            "refusing to publish an incomplete carousel."
+            f"refusing to publish an incomplete {publication_kind}."
         )
     if require_quote and not quote_found:
         raise RuntimeError(
