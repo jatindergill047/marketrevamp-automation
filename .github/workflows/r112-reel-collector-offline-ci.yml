@@ -1,0 +1,88 @@
+name: R112 Reel Source Collector Safety and Live Read-Only Probe
+
+on:
+  push:
+    branches: [feature/r112-reel-source-recovery-20261130]
+  pull_request:
+    branches: [feature/reels-opt-in]
+
+permissions:
+  contents: read
+
+jobs:
+  offline-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REEL_ENABLED: 'false'
+      REEL_UPLOAD_ENABLED: 'false'
+      REEL_FIRST_LIVE_ENABLED: 'false'
+      INSTAGRAM_PUBLISH_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.lock
+      - name: Run Reel-only and shared editorial regression tests
+        run: |
+          python -m compileall -q news_collector.py news_quality.py r67_weekday_news.py reel_news_fetch.py r112_reel_sources.py test_r112_reel_sources.py
+          python -m unittest -v test_news_quality.py test_r67_weekday_news.py test_r72_news_review.py test_reel_bookends.py test_r107_narration.py test_r112_reel_sources.py
+      - name: Verify no publishing permissions
+        run: |
+          test "$REEL_ENABLED" = false
+          test "$REEL_UPLOAD_ENABLED" = false
+          test "$REEL_FIRST_LIVE_ENABLED" = false
+          test "$INSTAGRAM_PUBLISH_ENABLED" = false
+          echo 'PASS: live publication is unavailable in all R112 tests.'
+
+  read-only-live-sources:
+    needs: offline-regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      REEL_ENABLED: 'false'
+      REEL_UPLOAD_ENABLED: 'false'
+      INSTAGRAM_PUBLISH_ENABLED: 'false'
+      MARKETREVAMP_QUOTE_FIRST: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Checkout published URL history for duplicate exclusion (read only)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: publishing-history
+          path: publishing-history
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.lock
+      - name: Probe seven actual article sources; never render, upload or publish
+        timeout-minutes: 9
+        run: |
+          python r67_weekday_news.py \
+            --history publishing-history/instagram_publish_history.json \
+            --output r67_review/review_sources.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('r67_review/review_sources.json').read_text())
+          assert data['status']=='review_only' and data['story_count']==7
+          assert data['published'] is False and data['instagram_published'] is False
+          assert len({item['source_url'] for item in data['stories']}) == 7
+          print('R112 seven-source success with no media or Instagram activity')
+          PY
+      - name: Preserve diagnostic counts even on failed source selection
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: r112-source-diagnostic-read-only
+          path: |
+            r67_review/news_selection_diagnostics.json
+            r67_review/review_sources.json
+          if-no-files-found: warn
+          retention-days: 7
