@@ -115,7 +115,7 @@ class ReelSourceRecoveryTests(unittest.TestCase):
             collect_news(extra_feeds={
                 "Untrusted": ("https://random-mirror.example/rss", "AI")
             })
-        with self.assertRaisesRegex(ValueError, "additional publisher feed"):
+        with self.assertRaisesRegex(ValueError, "Invalid supplemental publisher feed"):
             collect_news(extra_feeds={
                 "AI": ("https://techcrunch.com/feed/", "AI")
             })
