@@ -66,7 +66,7 @@ jobs:
         if: steps.local_day.outputs.run_review == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: 05e768c3fca21704324fcb70450c15136b87e363
+          ref: 7d92f88b9999a46fccb9b4d4aa2364294904598f
           persist-credentials: false
       - name: Checkout authoritative publishing history — read only
         if: steps.local_day.outputs.run_review == 'true'
@@ -106,7 +106,7 @@ jobs:
           test "$REEL_UPLOAD_ENABLED" = false
           test "$REEL_FIRST_LIVE_ENABLED" = false
           test "$INSTAGRAM_PUBLISH_ENABLED" = false
-          python -m unittest -v test_r67_weekday_news.py test_r72_news_review.py test_reel_bookends.py test_r107_narration.py
+          python -m unittest -v test_r67_weekday_news.py test_r72_news_review.py test_reel_bookends.py test_r107_narration.py test_r112_reel_sources.py
       - name: Collect and screen seven current headlines against posting history
         if: steps.local_day.outputs.run_review == 'true' && steps.recovery.outputs.run == 'recover'
         timeout-minutes: 10
@@ -157,6 +157,42 @@ jobs:
           assert Path('r72_review/marketrevamp-r72-real-news-review-only.mp4').stat().st_size>100000
           print('R72 daily editorial Reel candidate ONLY; no Instagram publishing')
           PY
+      - name: Distinguish scheduled no-ops, source failures, and valid drafts in Actions summary
+        if: always()
+        env:
+          TORONTO_ELIGIBLE: ${{ steps.local_day.outputs.run_review }}
+          RECOVERY_OUTCOME: ${{ steps.recovery.outputs.run }}
+        run: |
+          if [ "$TORONTO_ELIGIBLE" != "true" ]; then
+            result=SKIPPED_OUTSIDE_TORONTO_WINDOW
+          elif [ "$RECOVERY_OUTCOME" = "skip" ]; then
+            result=SKIPPED_ALREADY_PUBLISHED_OR_NOT_DUE
+          elif [ "$RECOVERY_OUTCOME" != "recover" ]; then
+            result=RECOVERY_BLOCKED
+          elif [ -s r72_review/r72_qa.json ]; then
+            result=SOURCE_DRAFT_READY_NOT_PUBLISHED
+          elif [ -s r67_review/news_selection_diagnostics.json ]; then
+            result=SOURCE_GATE_FAILED
+          else
+            result=DRAFT_PREPARATION_FAILED
+          fi
+          echo "MarketRevamp Reel stage result: $result"
+          {
+            echo "### MarketRevamp Reel preparation"
+            echo "- Stage result: \`$result\`"
+            echo "- GitHub Actions success is not proof of an Instagram post."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -s r67_review/news_selection_diagnostics.json ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path("r67_review/news_selection_diagnostics.json").read_text())
+          print("R112 source outcome:", report.get("status"),
+                "eligible:", report.get("eligible_count"),
+                "selected:", report.get("selected_count"),
+                "rejections:", report.get("rejected_by_reason"))
+          PY
+          fi
       - name: Save draft Reel, citations, source review and QA as GitHub artifacts
         if: always() && steps.local_day.outputs.run_review == 'true' && steps.recovery.outputs.run == 'recover'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -164,6 +200,7 @@ jobs:
           name: marketrevamp-r72-fresh-news-draft-not-published
           path: |
             r67_review/review_sources.json
+            r67_review/news_selection_diagnostics.json
             r72_review/editorial_pending_stories.json
             r72_review/r72_qa.json
             r72_review/r72_contact_sheet.png
