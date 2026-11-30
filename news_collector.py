@@ -376,12 +376,38 @@ def published_article_urls(history_path=Path("instagram_publish_history.json")):
 
 
 def collect_news(history_path=Path("instagram_publish_history.json"), extractor=None,
-                 story_guard=None, category_inferer=None):
+                 story_guard=None, category_inferer=None, *,
+                 max_age_hours=36, extra_feeds=None, diagnostics_path=None):
+    """Collect screened news without changing the production carousel defaults.
+
+    Only the opt-in Reel passes additional publisher feeds and a 48-hour age
+    cap. Always retain the seven-story requirement and history exclusion.
+    """
+    if not isinstance(max_age_hours, int) or not 1 <= max_age_hours <= 48:
+        raise ValueError("Source age must be between 1 and 48 hours")
+    feeds = dict(FEEDS)
+    categories = dict(FEED_CATEGORY)
+    if extra_feeds is not None:
+        if not isinstance(extra_feeds, dict):
+            raise TypeError("Additional feeds must be an explicit mapping")
+        for label, entry in extra_feeds.items():
+            if (not isinstance(label, str) or label in feeds or
+                    not isinstance(entry, tuple) or len(entry) != 2):
+                raise ValueError("Invalid supplemental publisher feed")
+            url, topic = entry
+            hostname = urlsplit(url).hostname if isinstance(url, str) else None
+            if (not url.startswith("https://") or
+                    hostname not in ("techcrunch.com", "www.cnbc.com",
+                                     "feeds.bbci.co.uk") or
+                    topic not in ("AI", "Technology", "Crypto", "Markets")):
+                raise ValueError("Additional source feed must be an approved publisher")
+            feeds[label] = url
+            categories[label] = topic
     articles = []
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours)
     feed_status = {}
 
-    for category, url in FEEDS.items():
+    for category, url in feeds.items():
         count = 0
         try:
             request = urllib.request.Request(url, headers=HEADERS)
@@ -415,7 +441,7 @@ def collect_news(history_path=Path("instagram_publish_history.json"), extractor=
                     continue
 
                 articles.append({
-                    "category": FEED_CATEGORY.get(category, category),
+                    "category": categories.get(category, category),
                     "feed_name": category,
                     "title": title,
                     "url": link,
@@ -451,16 +477,42 @@ def collect_news(history_path=Path("instagram_publish_history.json"), extractor=
 
     # Apply source-aware near-duplicate screening and maintain coverage when
     # one category's first article fails source extraction or summary checks.
-    selected = select_usable(
-        eligible,
-        category_inferer if category_inferer is not None else infer_category,
-        extractor if extractor is not None else fetch_article_text,
-        generate_summary,
-        SUMMARY_MIN_WORDS,
-        SUMMARY_MAX_WORDS,
-        require_quote=(os.environ.get("MARKETREVAMP_QUOTE_FIRST", "").lower() == "true"),
-        story_guard=story_guard,
-    )
+    diagnostic = {
+        "version": "R112", "source_age_hours": max_age_hours,
+        "feed_status": feed_status, "raw_articles": len(unique),
+        "eligible_count": len(eligible),
+        "publication_kind": "reel" if story_guard is not None else "carousel",
+        "status": "selection_pending",
+        "not_independently_fact_checked": True,
+    }
+    try:
+        selected = select_usable(
+            eligible,
+            category_inferer if category_inferer is not None else infer_category,
+            extractor if extractor is not None else fetch_article_text,
+            generate_summary,
+            SUMMARY_MIN_WORDS,
+            SUMMARY_MAX_WORDS,
+            require_quote=(os.environ.get("MARKETREVAMP_QUOTE_FIRST", "").lower() == "true"),
+            story_guard=story_guard,
+            diagnostics=diagnostic,
+            publication_kind="reel" if story_guard is not None else "carousel",
+        )
+        diagnostic["status"] = "seven_source_screened_stories"
+    except Exception as error:
+        diagnostic["status"] = "blocked"
+        diagnostic["failure_type"] = type(error).__name__
+        diagnostic["failure_reason"] = str(error)
+        raise
+    finally:
+        if diagnostics_path is not None:
+            file = Path(diagnostics_path)
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(json.dumps(diagnostic, indent=2, ensure_ascii=False) + "\n",
+                            encoding="utf-8")
+            print("Source-screening diagnostics:", file,
+                  json.dumps(diagnostic.get("rejected_by_reason", {}), sort_keys=True))
+    
     if os.environ.get("MARKETREVAMP_QUOTE_FIRST", "").lower() == "true":
         # Explicit live request only: refuse to proceed unless exactly one
         # real attributed quote can become the first carousel slide.

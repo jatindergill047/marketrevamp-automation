@@ -5,6 +5,7 @@ never invented: only publisher HTML passed through Trafilatura is eligible.
 """
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 MAX_ARTICLE_ATTEMPTS = 40
 ARTICLE_TIMEOUT_SECONDS = 7
@@ -40,7 +41,19 @@ def fetch_reel_article(url, *, opener=urlopen):
             content, include_comments=False, include_tables=False,
             favor_precision=True,
         )
+        # A second parsing strategy is permitted on the *same authenticated
+        # publisher HTML*, never a third-party or invented article body.
+        if not text:
+            text = trafilatura.extract(
+                content, include_comments=False, include_tables=False,
+                favor_recall=True,
+            )
         return (text or "")[:12000]
+    except HTTPError as exc:
+        # Distinguish blocked publisher access from source freshness failures.
+        # Do not bypass paywalls, proxy to mirrors, or retry permanent 403s.
+        print(f"Reel source HTTP status: {exc.code}")
+        return ""
     except Exception as exc:
         print(f"Reel article unavailable within bounded fetch: {type(exc).__name__}")
         return ""
