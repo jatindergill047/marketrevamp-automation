@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 from news_collector import normalize_article_url
 from reel_editorial_quality import (same_reel_event, summary_supports_headline,
                                      reel_story_guard, infer_reel_category)
+from r112_reel_sources import REEL_EXTRA_FEEDS
 
 TOPICS = frozenset(("AI", "Technology", "Crypto", "Markets"))
 REQUIRED_STORIES = 7
@@ -157,7 +158,10 @@ def main(argv=None):
                      extractor=limited_article_extractor(),
                      story_guard=reel_story_guard,
                      category_inferer=lambda article: infer_reel_category(
-                         article, infer_category))
+                         article, infer_category),
+                     max_age_hours=MAX_AGE_HOURS,
+                     extra_feeds=REEL_EXTRA_FEEDS,
+                     diagnostics_path=Path("r67_review/news_selection_diagnostics.json"))
     results = json.loads(Path(args.collector_result).read_text(encoding="utf-8"))
     package = review_package(results, published, now=now)
     target = Path(args.output)
