@@ -35,3 +35,12 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(decision({"persistence-test": marker, "p": pending}, kind, now), "blocked")
             published = dict(pending, status="published", instagram_media_id="123", instagram_readback_verified=True)
             self.assertEqual(decision({"persistence-test": marker, "p": published}, kind, now), "skip")
+
+    def test_daytime_recovery_window(self):
+        now = datetime(2026, 12, 3, 12, tzinfo=ZoneInfo("America/Toronto"))
+        for kind in ("reel", "carousel"):
+            self.assertEqual(decision({}, kind, now), "recover")
+            self.assertEqual(decision({}, kind, now.replace(hour=11)), "skip")
+            self.assertEqual(decision({}, kind, now.replace(hour=23)), "skip")
+            pending = dict(status="pending", toronto_date="2026-12-03", media_kind=kind)
+            self.assertEqual(decision({"p": pending}, kind, now), "blocked")

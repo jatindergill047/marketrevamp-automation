@@ -10,13 +10,8 @@ on:
       - '.github/marketrevamp-live-20261025.trigger'
       - '.github/marketrevamp-live-20261026.trigger'
   schedule:
-    # Toronto-native primary and backup weekday opportunities.
-    - cron: '13 18 * * 1-5'
-      timezone: 'America/Toronto'
-    - cron: '13 19 * * 1-5'
-      timezone: 'America/Toronto'
-    - cron: '13 20 * * 1-5'
-      timezone: 'America/Toronto'
+    # UTC polling; actual Toronto weekday and hour gate controls eligibility.
+    - cron: '13,43 * * * *'
 
 concurrency:
   group: marketrevamp-instagram-publishing

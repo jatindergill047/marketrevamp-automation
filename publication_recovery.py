@@ -12,7 +12,7 @@ def decision(history, kind, now):
         return "blocked"
     if kind == "carousel" and local.weekday() >= 5:
         return "skip"
-    if not 18 <= local.hour <= 22:
+    if not 12 <= local.hour <= 22:
         return "skip"
     today = local.date().isoformat()
     matches = []

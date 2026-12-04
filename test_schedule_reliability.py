@@ -31,6 +31,16 @@ class ScheduleReliabilityTests(unittest.TestCase):
         sunday = datetime(2026, 11, 1, 19, 14, tzinfo=TORONTO)
         self.assertFalse(should_run("schedule", sunday, "13 0 * * 2-6"))
 
+    def test_polling_window(self):
+        now = datetime(2026, 12, 3, 12, tzinfo=TORONTO)
+        cron = "13,43 * * * *"
+        self.assertTrue(should_run("schedule", now, cron))
+        self.assertTrue(should_run("schedule", now.replace(hour=22), cron))
+        self.assertFalse(should_run("schedule", now.replace(hour=11), cron))
+        self.assertFalse(should_run("schedule", now.replace(hour=23), cron))
+        self.assertFalse(should_run("schedule", now.replace(day=5), cron))
+        self.assertFalse(should_run("schedule", now, "14,44 * * * *"))
+
     def test_date_locked_one_shot_expires(self):
         monday = datetime(2026, 10, 26, 20, 0, tzinfo=TORONTO)
         tuesday = datetime(2026, 10, 27, 20, 0, tzinfo=TORONTO)

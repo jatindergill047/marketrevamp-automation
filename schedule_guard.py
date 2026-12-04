@@ -87,10 +87,12 @@ def should_run(event, now=None, cron=None):
     if event != "schedule":
         return True
     local = (now or datetime.now(TORONTO)).astimezone(TORONTO)
-    if local.weekday() >= 5 or not (18 <= local.hour <= 23):
+    if local.weekday() >= 5 or not (12 <= local.hour <= 22):
         return False
     if cron is None:
         # Tests or manual guard callers can inspect the operating window.
+        return True
+    if cron.strip() == '13,43 * * * *':
         return True
     for hour in (*SCHEDULE_HOURS, 20):
         intended = local.replace(hour=hour, minute=SCHEDULE_MINUTE, second=0, microsecond=0)
