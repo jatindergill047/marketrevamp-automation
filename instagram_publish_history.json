@@ -812,5 +812,25 @@
     "publish_attempted_at": 1796423500,
     "instagram_media_id": "18081607040755985",
     "published_at": 1796423507
+  },
+  "25cc6a7580c53b74d440a51ed6e7b720420a9c6e26dcd0db02e29328db1bfa6a": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-05",
+    "created_at": 1796518844,
+    "release_fingerprint": "25cc6a7580c53b74d440a51ed6e7b720420a9c6e26dcd0db02e29328db1bfa6a",
+    "video_sha256": "dba2e0c1292f7ee69e1f5e0655bd99c05344b5d50fefd6b31d1779b2ff3194e7",
+    "article_urls": [
+      "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat",
+      "https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use",
+      "https://www.cnbc.com/investingclub/2026/12/05/cybersecurity-stocks-surge-nvidia-sinks-and-salesforce-fails-to-impress.html",
+      "https://techcrunch.com/2026/12/04/india-gives-global-startup-investors-a-clearer-tax-playbook-after-tiger-global-setback",
+      "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
+      "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+      "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1796518843/qqaye7ezte2ilxqz3vgu.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
