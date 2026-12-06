@@ -842,7 +842,7 @@
   },
   "36a69fbdc4c8e6f16e15a43badd85bd19f4f95967868a0ee349ef2bace685e70": {
     "media_kind": "reel",
-    "status": "pending",
+    "status": "published",
     "toronto_date": "2026-12-06",
     "created_at": 1796579648,
     "release_fingerprint": "36a69fbdc4c8e6f16e15a43badd85bd19f4f95967868a0ee349ef2bace685e70",
@@ -858,7 +858,8 @@
     ],
     "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1796579647/mc0eg5urcz1pnhxt4s5s.mp4",
     "instagram_container_id": "18137955544801321",
-    "instagram_media_id": null,
-    "publish_attempted_at": 1796579682
+    "instagram_media_id": "18109320431642278",
+    "publish_attempted_at": 1796579682,
+    "published_at": 1796579691
   }
 }
