@@ -839,5 +839,25 @@
     "instagram_readback_verified": true,
     "instagram_permalink": "https://www.instagram.com/reel/DgloAfuJPau/",
     "instagram_verified_at": 1796518882
+  },
+  "36a69fbdc4c8e6f16e15a43badd85bd19f4f95967868a0ee349ef2bace685e70": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-06",
+    "created_at": 1796579648,
+    "release_fingerprint": "36a69fbdc4c8e6f16e15a43badd85bd19f4f95967868a0ee349ef2bace685e70",
+    "video_sha256": "4730eded60f33dbc07199b34b1e480dcec2c3b888806c35b672f060bbd91d359",
+    "article_urls": [
+      "https://techcrunch.com/2026/12/06/techcrunch-mobility-motional-ceo-on-zoox-ai-and-hyundais-role-in-scaling-robotaxis",
+      "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
+      "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+      "https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html",
+      "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible",
+      "https://www.bbc.co.uk/news/articles/cwm2j1j8j2g1o",
+      "https://techcrunch.com/2026/12/05/pebbles-75-ring-puts-ai-agents-at-your-fingertips"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1796579647/mc0eg5urcz1pnhxt4s5s.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
