@@ -16,6 +16,7 @@ from reel_r46_launch_gate import (ReleaseBlocked, validate_and_fingerprint,
                                    authorize_publication)
 from reel_r49_first_live import _check_article_reuse
 from reel_editorial_quality import same_reel_event, summary_supports_headline
+from reel_r114_attribution import headline_first_from_source
 
 TORONTO = ZoneInfo("America/Toronto")
 SOURCES = {
@@ -88,6 +89,11 @@ def validate_draft(qa, review, sources, video, history, *, now=None):
             and 45 <= float(qa.get("duration_seconds", 0)) <= 90,
             "Visual, audio or speech alignment quality gate failed")
     require(qa.get("history_checked") is True, "Review lacked history check")
+    require(qa.get("narration_style") == "source_headline_and_verbatim_context"
+            and qa.get("spoken_source_prefixes") == 0
+            and qa.get("subtitle_spelling_restored") is True
+            and qa.get("scene_pause_seconds") == 0.16,
+            "Unreviewed Reel narration format or subtitle timing")
     candidates = review.get("stories")
     publishers = sources.get("stories")
     require(isinstance(candidates, list) and isinstance(publishers, list)
@@ -129,11 +135,15 @@ def validate_draft(qa, review, sources, video, history, *, now=None):
         require(r.get("source_name") == publisher,
                 f"Story {i} source name is not bound to its URL")
         narration = r.get("narration_text", "")
-        require(isinstance(narration, str) and
-                narration.startswith(f"According to {publisher}, "),
-                f"Story {i} lacks publisher attribution")
-        require(9 <= len(narration.split()) <= 40,
-                f"Story {i} has unsafe narration length")
+        # R107 intentionally speaks the exact headline first, with any added
+        # context copied verbatim from the screened publisher summary.
+        # Source identity remains on the visual card and the IG caption URL.
+        require(headline_first_from_source(r.get("headline"), narration,
+                                           origin.get("summary")),
+                f"Story {i} lacks approved headline-first source attribution "
+                "or contains unsourced narration")
+        require(1 <= len(narration.split()) <= 38,
+                f"Story {i} exceeds the reviewed headline-first speech budget")
         published = datetime.fromisoformat(origin.get("published_at", ""))
         require(published.tzinfo is not None and
                 0 <= (date - published).total_seconds() <= 48*3600,
@@ -158,8 +168,8 @@ def validate_draft(qa, review, sources, video, history, *, now=None):
             "Today's Reel is already pending, unknown or published")
     require(Path(video).is_file() and Path(video).stat().st_size > 1024,
             "Rendered video is unavailable")
-    require(sum(len(x["narration_text"].split()) for x in eligible) <= 180,
-            "Total narration exceeds reviewed speech budget")
+    require(95 <= sum(len(x["narration_text"].split()) for x in eligible) <= 185,
+            "Total narration exceeds R107-reviewed 95-185 word speech budget")
     sources_text = "\n".join(f"{i}. {u}" for i, u in enumerate(urls, 1))
     caption = ("MarketRevamp — today's seven AI, technology, crypto and market stories.\n"
                "Headlines and context are attributed to their reporting publishers; "
