@@ -12,6 +12,7 @@ from reel_daily_release_policy import (APPROVED_CTA, APPROVED_HOOK,
                                        AUTO_POLICY, release_decision,
                                        validate_draft)
 from reel_r46_launch_gate import ReleaseBlocked
+from reel_r114_attribution import spoken_text, headline_first_from_source
 
 NOW = datetime(2026, 11, 21, 15, tzinfo=ZoneInfo("America/Toronto"))
 HOSTS = ("techcrunch.com", "arstechnica.com", "coindesk.com", "cnbc.com",
@@ -46,6 +47,9 @@ def fixtures():
                "story_count": 7, "stories": []}
     for i, (url, name, category) in enumerate(zip(urls, NAMES, CATEGORIES), 1):
         headline = HEADLINES[i-1]
+        context = f"According to the original reporting publisher, {headline}."
+        lead = spoken_text(headline)
+        lead = lead if lead.endswith((".", "!", "?")) else lead + "."
         pending["stories"].append({
             "headline": headline, "category": category,
             "deck": (f"According to the original reporting publisher, {headline}. "
@@ -54,7 +58,7 @@ def fixtures():
                      "conditions, with further commentary anticipated in the "
                      "following several weeks of public reporting."),
             "source_url": url, "source_name": name,
-            "narration_text": f"According to {name}, {headline.lower()}.",
+            "narration_text": lead + " " + spoken_text(context),
             "fact_check_status": "source_supported_pending_editorial_approval",
             "editorial_approved": False,
         })
@@ -79,6 +83,10 @@ def fixtures():
         "subtitle_placement": "below_artwork",
         "alignment_token_ratio": 1.0, "tts_word_boundaries": 150,
         "duration_seconds": 84.0, "history_checked": True,
+        "narration_style": "source_headline_and_verbatim_context",
+        "spoken_source_prefixes": 0,
+        "subtitle_spelling_restored": True,
+        "scene_pause_seconds": 0.16,
         "source_links": urls,
     }
     return qa, pending, sources
@@ -200,8 +208,10 @@ class AutomatedReleasePolicyTests(unittest.TestCase):
                        "company disclosures for additional context.")
             self.pending["stories"][i]["deck"] = context
             self.sources["stories"][i]["summary"] = context
+            lead = spoken_text(headline)
+            lead = lead if lead.endswith((".", "!", "?")) else lead + "."
             self.pending["stories"][i]["narration_text"] = (
-                f"According to {self.pending['stories'][i]['source_name']}, {headline}.")
+                lead + " " + spoken_text(f"According to the publisher, {headline}."))
         with self.assertRaisesRegex(ReleaseBlocked, "duplicates"):
             self.prepare()
 
@@ -220,11 +230,60 @@ class AutomatedReleasePolicyTests(unittest.TestCase):
                        "about near-term price volatility.")
             self.pending["stories"][index]["deck"] = summary
             self.sources["stories"][index]["summary"] = summary
+            lead = spoken_text(headline)
+            lead = lead if lead.endswith((".", "!", "?")) else lead + "."
             self.pending["stories"][index]["narration_text"] = (
-                "According to " +
-                self.pending["stories"][index]["source_name"] + ", " + headline)
+                lead + " " + spoken_text(
+                    f"According to the reporting publisher, {headline}."))
         with self.assertRaisesRegex(ReleaseBlocked, "duplicates"):
             self.prepare()
+
+    def test_headline_first_with_visual_and_caption_publisher_credit_passes(self):
+        metadata, stories = self.prepare()
+        self.assertEqual(len(stories), 7)
+        self.assertEqual(len({s["source_url"] for s in stories}), 7)
+        self.assertTrue(all(s["source_name"] in NAMES for s in stories))
+        self.assertTrue(all(s["source_url"] in metadata["caption"] for s in stories))
+        self.assertTrue(all(not s["narration_text"].startswith("According to ")
+                            for s in stories))
+
+    def test_source_attribution_still_fail_closed_without_verbatim_context(self):
+        baseline = self.pending["stories"][0]["narration_text"]
+        self.pending["stories"][0]["narration_text"] = baseline + (
+            " Investors are guaranteed a massive profit.")
+        with self.assertRaisesRegex(ReleaseBlocked, "unsourced narration"):
+            self.prepare()
+        self.pending["stories"][0]["narration_text"] = baseline
+        self.pending["stories"][0]["source_name"] = "Unknown Publisher"
+        with self.assertRaisesRegex(ReleaseBlocked, "source name"):
+            self.prepare()
+
+    def test_spoken_prefix_and_incorrect_r107_qa_rejected(self):
+        original = self.pending["stories"][0]["narration_text"]
+        self.pending["stories"][0]["narration_text"] = (
+            "According to TechCrunch, " + original)
+        with self.assertRaisesRegex(ReleaseBlocked, "headline-first"):
+            self.prepare()
+        self.pending["stories"][0]["narration_text"] = original
+        for value in (None, 1):
+            self.qa["spoken_source_prefixes"] = value
+            with self.assertRaisesRegex(ReleaseBlocked, "narration format"):
+                self.prepare()
+        self.qa["spoken_source_prefixes"] = 0
+
+    def test_strict_source_matching_with_phonetic_headlines(self):
+        self.assertTrue(headline_first_from_source(
+            "Anthropic and OpenAI discuss Nasdaq and BTC",
+            "an-THROP-ik and Open A I discuss Naz-dak and B T C.",
+            "The artificial intelligence sector is expanding coverage."))
+        self.assertFalse(headline_first_from_source(
+            "OpenAI publishes an update",
+            "Open A I publishes an update. Added invented report.",
+            "A real publisher paragraph about the company and its systems."))
+        self.assertFalse(headline_first_from_source(
+            "OpenAI publishes an update",
+            "Unrelated made-up speech.",
+            "A real publisher paragraph about the company and its systems."))
 
     def test_fails_on_speech_drift_or_missing_publisher_attribution(self):
         self.qa["alignment_token_ratio"] = .95
