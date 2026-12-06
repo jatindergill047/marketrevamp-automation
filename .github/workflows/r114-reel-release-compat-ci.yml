@@ -1,0 +1,114 @@
+name: R114 R72-to-R84 Release Compatibility (No Publishing)
+
+on:
+  pull_request:
+    paths:
+      - 'reel_daily_release_policy.py'
+      - 'reel_r114_attribution.py'
+      - 'test_reel_daily_release_policy.py'
+      - 'test_r114_renderer_compat.py'
+      - '.github/workflows/r114-reel-release-compat-ci.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  release-policy-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      REEL_UPLOAD_ENABLED: 'false'
+      REEL_FIRST_LIVE_ENABLED: 'false'
+      INSTAGRAM_PUBLISH_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.lock
+      - name: Existing safety and updated R114 attribution tests
+        run: |
+          python -m compileall -q reel_daily_release_policy.py reel_r114_attribution.py
+          python -m unittest -v test_reel_daily_release_policy.py test_reel_r84_publish_job.py test_reel_r46_launch_gate.py test_reel_r49_first_live.py
+          test "$REEL_UPLOAD_ENABLED" = false
+          test "$INSTAGRAM_PUBLISH_ENABLED" = false
+
+  source-and-release-compatibility:
+    needs: release-policy-offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    env:
+      REEL_UPLOAD_ENABLED: 'false'
+      REEL_FIRST_LIVE_ENABLED: 'false'
+      INSTAGRAM_PUBLISH_ENABLED: 'false'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout proposed R84 policy without write credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Checkout exact production-pinned R72 renderer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 7d92f88b9999a46fccb9b4d4aa2364294904598f
+          path: reviewed
+          persist-credentials: false
+      - name: Checkout read-only durable Instagram publishing history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: publishing-history
+          path: publishing-history
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install video probing and reviewed Python test dependencies
+        run: |
+          pip install -r requirements.lock
+          pip install -r reviewed/requirements.reel.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Validate actual R72 generator output against revised R84 gates
+        run: |
+          PYTHONPATH=reviewed:. python -m unittest -v test_r114_renderer_compat.py
+      - name: Download a real December 5 seven-source draft only for read-only release validation
+        run: |
+          gh run download 47556809167 --repo "$GITHUB_REPOSITORY" \
+            --name marketrevamp-r72-fresh-news-draft-not-published --dir .
+          test -s r72_review/marketrevamp-r72-real-news-review-only.mp4
+          test -s r72_review/r72_qa.json
+          test -s r72_review/editorial_pending_stories.json
+          test -s r67_review/review_sources.json
+      - name: Prove actual validated MP4 is eligible under source and owner gates, without publishing
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from reel_daily_release_policy import release_decision
+          qa = json.loads(Path("r72_review/r72_qa.json").read_text())
+          review = json.loads(Path("r72_review/editorial_pending_stories.json").read_text())
+          sources = json.loads(Path("r67_review/review_sources.json").read_text())
+          state = json.loads(Path("r83_reel_autopublish_state.json").read_text())
+          history = json.loads(Path("publishing-history/instagram_publish_history.json").read_text())
+          produced_at = datetime.fromisoformat(sources["collected_at"])
+          now = produced_at + timedelta(minutes=1)
+          validated = release_decision(
+              qa, review, sources,
+              Path("r72_review/marketrevamp-r72-real-news-review-only.mp4"),
+              history, activation=state, now=now)
+          assert len(validated["stories"]) == 7
+          assert len(validated["video_sha256"]) == 64
+          assert len(validated["fingerprint"]) == 64
+          assert validated["first_live"] is False
+          assert qa["spoken_source_prefixes"] == 0
+          assert all(s["source_url"] in validated["metadata"]["caption"]
+                     for s in validated["stories"])
+          print("R114_RELEASE_VALIDATED_NO_API_CALLS", qa["toronto_date"],
+                qa["duration_seconds"], validated["video_sha256"])
+          PY
+          test "$REEL_UPLOAD_ENABLED" = false
+          test "$INSTAGRAM_PUBLISH_ENABLED" = false
