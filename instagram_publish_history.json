@@ -833,6 +833,11 @@
     "instagram_container_id": "18137828923801321",
     "instagram_media_id": "18164513446504050",
     "publish_attempted_at": 1796518869,
-    "published_at": 1796518880
+    "published_at": 1796518880,
+    "template_version": "R72",
+    "release_mode": "daily",
+    "instagram_readback_verified": true,
+    "instagram_permalink": "https://www.instagram.com/reel/DgloAfuJPau/",
+    "instagram_verified_at": 1796518882
   }
 }
