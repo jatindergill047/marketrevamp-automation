@@ -76,15 +76,24 @@ jobs:
       - name: Validate actual R72 generator output against revised R84 gates
         run: |
           PYTHONPATH=reviewed:. python -m unittest -v test_r114_renderer_compat.py
-      - name: Download a real December 5 seven-source draft only for read-only release validation
+      - name: Download the historical December 5 draft if its GitHub artifact is still retained
+        id: historical_artifact
         run: |
-          gh run download 47556809167 --repo "$GITHUB_REPOSITORY" \
-            --name marketrevamp-r72-fresh-news-draft-not-published --dir .
-          test -s r72_review/marketrevamp-r72-real-news-review-only.mp4
-          test -s r72_review/r72_qa.json
-          test -s r72_review/editorial_pending_stories.json
-          test -s r67_review/review_sources.json
-      - name: Prove actual validated MP4 is eligible under source and owner gates, without publishing
+          if gh run download 47556809167 --repo "$GITHUB_REPOSITORY" \
+            --name marketrevamp-r72-fresh-news-draft-not-published --dir .; then
+            test -s r72_review/marketrevamp-r72-real-news-review-only.mp4
+            test -s r72_review/r72_qa.json
+            test -s r72_review/editorial_pending_stories.json
+            test -s r67_review/review_sources.json
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            # GitHub expires old video artifacts. The required cross-revision
+            # R72->R84 offline fixtures above remain mandatory.
+            echo "::notice::Historical Dec 5 artifact expired; archive-only test skipped."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Replay prepublication history for the archived MP4 and verify current duplicates fail closed
+        if: steps.historical_artifact.outputs.available == 'true'
         run: |
           python - <<'PY'
           import json
@@ -95,12 +104,21 @@ jobs:
           review = json.loads(Path("r72_review/editorial_pending_stories.json").read_text())
           sources = json.loads(Path("r67_review/review_sources.json").read_text())
           state = json.loads(Path("r83_reel_autopublish_state.json").read_text())
-          history = json.loads(Path("publishing-history/instagram_publish_history.json").read_text())
+          current_history = json.loads(Path("publishing-history/instagram_publish_history.json").read_text())
+          # This Dec 5 MP4 was published after R114 deployed. Reconstruct the
+          # historical PRE-PUBLICATION state, retaining all older confirmed
+          # records and verified first-live authorization. This is an offline
+          # regression ONLY; production always uses unfiltered durable history.
+          history = {
+              key: value for key, value in current_history.items()
+              if not value.get("toronto_date") or
+              value["toronto_date"] < qa["toronto_date"]
+          }
           produced_at = datetime.fromisoformat(sources["collected_at"])
           now = produced_at + timedelta(minutes=1)
+          video = Path("r72_review/marketrevamp-r72-real-news-review-only.mp4")
           validated = release_decision(
-              qa, review, sources,
-              Path("r72_review/marketrevamp-r72-real-news-review-only.mp4"),
+              qa, review, sources, video,
               history, activation=state, now=now)
           assert len(validated["stories"]) == 7
           assert len(validated["video_sha256"]) == 64
@@ -109,8 +127,23 @@ jobs:
           assert qa["spoken_source_prefixes"] == 0
           assert all(s["source_url"] in validated["metadata"]["caption"]
                      for s in validated["stories"])
-          print("R114_RELEASE_VALIDATED_NO_API_CALLS", qa["toronto_date"],
-                qa["duration_seconds"], validated["video_sha256"])
+          assert len(validated["metadata"]["caption"]) <= 2200
+          assert validated["metadata"]["caption"].startswith(
+              "⚡ " + review["stories"][0]["headline"])
+          assert len(validated["metadata"]["caption"].splitlines()[-1].split()) <= 5
+          # The actual up-to-date published history MUST reject this old MP4.
+          from reel_r46_launch_gate import ReleaseBlocked
+          try:
+              release_decision(qa, review, sources, video,
+                               current_history, activation=state, now=now)
+          except ReleaseBlocked as error:
+              assert "Previously published article" in str(error) or "pending" in str(error)
+              print("R116_REAL_MP4_DUPLICATE_SAFEGUARD_CONFIRMED", str(error))
+          else:
+              raise AssertionError("Historical published Reel was eligible for duplicate release")
+          print("R116_HISTORICAL_MP4_CAPTION_VALID_NO_API_CALLS",
+                qa["toronto_date"], qa["duration_seconds"],
+                len(validated["metadata"]["caption"]))
           PY
           test "$REEL_UPLOAD_ENABLED" = false
           test "$INSTAGRAM_PUBLISH_ENABLED" = false
