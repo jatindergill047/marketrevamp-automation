@@ -866,5 +866,25 @@
     "instagram_readback_verified": true,
     "instagram_permalink": "https://www.instagram.com/reel/Dgnb-7QxhXk/",
     "instagram_verified_at": 1796579692
+  },
+  "a487e151d840f3fce11b96f91dda7df0bd66ddcf6d9259cae81451e240280c6a": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-07",
+    "created_at": 1796680775,
+    "release_fingerprint": "a487e151d840f3fce11b96f91dda7df0bd66ddcf6d9259cae81451e240280c6a",
+    "video_sha256": "8649289c37514a584c867b2e96ab6f394459dfc06bc29ae52c47ae2c5cc11c10",
+    "article_urls": [
+      "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up",
+      "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth",
+      "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+      "https://www.cnbc.com/2026/12/07/bitcoin-volatility-surpasses-ftx-collapse-turmoil.html",
+      "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations",
+      "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label",
+      "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1796680774/jct6qowh99tyuiuloiqu.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
