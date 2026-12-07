@@ -17,6 +17,7 @@ from reel_r46_launch_gate import (ReleaseBlocked, validate_and_fingerprint,
 from reel_r49_first_live import _check_article_reuse
 from reel_editorial_quality import same_reel_event, summary_supports_headline
 from reel_r114_attribution import headline_first_from_source
+from reel_r116_caption import format_reel_caption
 
 TORONTO = ZoneInfo("America/Toronto")
 SOURCES = {
@@ -170,12 +171,7 @@ def validate_draft(qa, review, sources, video, history, *, now=None):
             "Rendered video is unavailable")
     require(95 <= sum(len(x["narration_text"].split()) for x in eligible) <= 185,
             "Total narration exceeds R107-reviewed 95-185 word speech budget")
-    sources_text = "\n".join(f"{i}. {u}" for i, u in enumerate(urls, 1))
-    caption = ("MarketRevamp — today's seven AI, technology, crypto and market stories.\n"
-               "Headlines and context are attributed to their reporting publishers; "
-               "these reports are not independently fact-checked by MarketRevamp.\n"
-               "Sources:\n" + sources_text +
-               "\n\n#MarketRevamp #AINews #TechNews #CryptoNews #MarketNews #NewsReel")
+    caption = format_reel_caption(eligible, urls)
     require(len(caption) <= 2200, "Source attribution cannot fit in Instagram caption")
     metadata = {
         "toronto_date": today,
