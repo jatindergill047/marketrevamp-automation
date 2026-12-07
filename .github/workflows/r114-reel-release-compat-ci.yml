@@ -5,7 +5,9 @@ on:
     paths:
       - 'reel_daily_release_policy.py'
       - 'reel_r114_attribution.py'
+      - 'reel_r116_caption.py'
       - 'test_reel_daily_release_policy.py'
+      - 'test_reel_r116_caption.py'
       - 'test_r114_renderer_compat.py'
       - '.github/workflows/r114-reel-release-compat-ci.yml'
 
@@ -31,8 +33,8 @@ jobs:
       - run: pip install -r requirements.lock
       - name: Existing safety and updated R114 attribution tests
         run: |
-          python -m compileall -q reel_daily_release_policy.py reel_r114_attribution.py
-          python -m unittest -v test_reel_daily_release_policy.py test_reel_r84_publish_job.py test_reel_r46_launch_gate.py test_reel_r49_first_live.py
+          python -m compileall -q reel_daily_release_policy.py reel_r114_attribution.py reel_r116_caption.py
+          python -m unittest -v test_reel_daily_release_policy.py test_reel_r116_caption.py test_reel_r84_publish_job.py test_reel_r46_launch_gate.py test_reel_r49_first_live.py
           test "$REEL_UPLOAD_ENABLED" = false
           test "$INSTAGRAM_PUBLISH_ENABLED" = false
 
