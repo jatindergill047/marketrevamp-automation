@@ -128,8 +128,9 @@ jobs:
           assert all(s["source_url"] in validated["metadata"]["caption"]
                      for s in validated["stories"])
           assert len(validated["metadata"]["caption"]) <= 2200
-          assert validated["metadata"]["caption"].startswith(
-              "⚡ " + review["stories"][0]["headline"])
+          assert validated["metadata"]["caption"].startswith("⚡ ")
+          assert ("1. " + review["stories"][0]["headline"]
+                  in validated["metadata"]["caption"])
           assert len(validated["metadata"]["caption"].splitlines()[-1].split()) <= 5
           # The actual up-to-date published history MUST reject this old MP4.
           from reel_r46_launch_gate import ReleaseBlocked
