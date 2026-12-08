@@ -1,4 +1,4 @@
-"""Source-grounded, scannable MarketRevamp Reel captions (R117).
+"""Source-grounded, scannable MarketRevamp Reel captions (R118).
 
 No invented claims, AI-generated bait, unverifiable urgency, network requests,
 Instagram writes, or hashtag spam. Publisher URLs and the source disclaimer
@@ -98,11 +98,13 @@ def _hashtags(stories):
 
 
 def format_reel_caption(stories, source_urls, *, toronto_date=None):
-    """Preview 1-3 exact headlines; always retain seven original source URLs.
+    """Show ALL seven exact reviewed headlines directly above seven sources.
 
-    Shorter fallback variants only remove optional promotional prose, never
-    original reporting citations or publisher-disclaimer text. The upstream
-    R84 release gate verifies headline/source/date/URL integrity separately.
+    The first headline is not given greater editorial priority: every story
+    receives one numbered, unabridged line matching its video scene and
+    corresponding reporting URL. To fit Instagram's 2,200-character limit,
+    trim OPTIONAL introductory copy before ever removing a headline or URL.
+    Fail closed if even the minimal caption cannot safely fit.
     """
     if (not isinstance(stories, list) or len(stories) != 7
             or not isinstance(source_urls, list) or len(source_urls) != 7):
@@ -133,50 +135,49 @@ def format_reel_caption(stories, source_urls, *, toronto_date=None):
         date_label = iso.strftime("%b %d").replace(" 0", " ")
     else:
         date_label = None
+
     headlines = [" ".join(s["headline"].split()) for s in stories]
+    headline_block = "\n".join(
+        f"{index}. {headline}" for index, headline
+        in enumerate(headlines, 1)
+    )
+    sources_block = "\n".join(
+        f"{index}. {url}" for index, url
+        in enumerate(source_urls, 1)
+    )
+    # Keep all seven titles immediately before their original source links.
+    # Do not interleave calls to action or other text in these two blocks.
+    mandatory = (
+        f"📰 Today's 7 headlines:\n{headline_block}\n\n"
+        f"Sources (same order):\n{sources_block}\n\n{DISCLAIMER}"
+    )
+    tags = _hashtags(stories)
     title = f"⚡ {_subject_hook(stories, topics)} — 7 stories in 90 seconds"
     topic_line = " · ".join(topics)
-    sources_text = "\n".join(
-        f"{i}. {url}" for i, url in enumerate(source_urls, 1)
-    )
-    footer = (
-        f"Sources (original reporting):\n{sources_text}\n\n"
-        f"{DISCLAIMER}\n\n{_hashtags(stories)}"
-    )
     comment = "💬 Which story should we explain next? Comment 1–7."
     follow = "Follow @marketrevampdaily for the next daily brief."
 
-    # Prefer useful editorial previews; never shorten headline claims.
-    # Keep links last, because they are citation data rather than the hook.
-    for number, with_context, with_comment, with_follow in (
-        (3, True, True, True),
-        (2, True, True, True),
-        (2, False, True, False),
-        (1, False, True, False),
-        (1, False, False, False),
-    ):
-        body = []
-        if with_context:
-            body.append(
-                f"{date_label + ' · ' if date_label else ''}"
-                f"AI, tech, crypto & markets: source-linked news."
-                if len(topics) == 4 else
-                f"{date_label + ' · ' if date_label else ''}"
-                f"{topic_line}: source-linked news."
-            )
-        body.extend(f"{i}. {headline}" for i, headline
-                    in enumerate(headlines[:number], 1))
-        if with_context and number < 7:
-            body.append(f"+ {7-number} more stories in the Reel.")
-        if with_comment:
-            body.append(comment)
-        if with_follow:
-            body.append(follow)
-        candidate = f"{title}\n\n" + "\n".join(body) + f"\n\n{footer}"
-        if len(candidate) <= MAX_INSTAGRAM_CAPTION:
-            return candidate
-    # Last resort for unusually long publisher URLs: exact headline only.
-    candidate = f"⚡ {headlines[0]}\n\n{footer}"
-    if len(candidate) <= MAX_INSTAGRAM_CAPTION:
-        return candidate
-    raise ValueError("Seven original reporting URLs exceed Instagram caption limit")
+    # Progressive compact variants preserve every single source and headline.
+    # CTA appears BEFORE the seven headlines, never between titles and links.
+    openings = (
+        f"{title}\n\n"
+        f"{date_label + ' · ' if date_label else ''}{topic_line}\n"
+        f"{comment}\n{follow}",
+        f"{title}\n\n{comment}\n{follow}",
+        f"{title}\n\n{follow}",
+        title,
+        "⚡ MarketRevamp | 7 stories",
+    )
+    for opening in openings:
+        caption = f"{opening}\n\n{mandatory}\n\n{tags}"
+        if len(caption) <= MAX_INSTAGRAM_CAPTION:
+            return caption
+    # Source integrity matters more than optional hashtags if URLs are long.
+    compact = f"⚡ MarketRevamp\n\n{mandatory}\n\n#MarketRevamp"
+    if len(compact) <= MAX_INSTAGRAM_CAPTION:
+        return compact
+    # Do not omit or truncate a story/source as an unsafe fallback.
+    raise ValueError(
+        "Seven complete headlines and original reporting URLs exceed "
+        "Instagram caption limit; no Reel release"
+    )

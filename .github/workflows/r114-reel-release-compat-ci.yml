@@ -129,9 +129,14 @@ jobs:
                      for s in validated["stories"])
           assert len(validated["metadata"]["caption"]) <= 2200
           assert validated["metadata"]["caption"].startswith("⚡ ")
-          assert ("1. " + review["stories"][0]["headline"]
-                  in validated["metadata"]["caption"])
-          assert len(validated["metadata"]["caption"].splitlines()[-1].split()) <= 5
+          caption = validated["metadata"]["caption"]
+          assert "Sources (same order):" in caption
+          source_start = caption.index("Sources (same order):")
+          for number, (story, url) in enumerate(zip(
+                  review["stories"], [s["source_url"] for s in review["stories"]]), 1):
+              assert f"{number}. {story['headline']}" in caption[:source_start]
+              assert f"{number}. {url}" in caption[source_start:]
+          assert len(caption.splitlines()[-1].split()) <= 5
           # The actual up-to-date published history MUST reject this old MP4.
           from reel_r46_launch_gate import ReleaseBlocked
           try:
