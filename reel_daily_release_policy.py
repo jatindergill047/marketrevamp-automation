@@ -171,7 +171,7 @@ def validate_draft(qa, review, sources, video, history, *, now=None):
             "Rendered video is unavailable")
     require(95 <= sum(len(x["narration_text"].split()) for x in eligible) <= 185,
             "Total narration exceeds R107-reviewed 95-185 word speech budget")
-    caption = format_reel_caption(eligible, urls)
+    caption = format_reel_caption(eligible, urls, toronto_date=today)
     require(len(caption) <= 2200, "Source attribution cannot fit in Instagram caption")
     metadata = {
         "toronto_date": today,
