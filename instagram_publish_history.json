@@ -920,5 +920,25 @@
     "instagram_readback_verified": true,
     "instagram_permalink": "https://www.instagram.com/reel/DgsywroszPr/",
     "instagram_verified_at": 1796759419
+  },
+  "d5bd56af2272458816e6b340c65bec7ff65fa4ca1d0278d4c454189596c7bf63": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-09",
+    "created_at": 1796842901,
+    "release_fingerprint": "d5bd56af2272458816e6b340c65bec7ff65fa4ca1d0278d4c454189596c7bf63",
+    "video_sha256": "a32e59b469fe6c7b4b6f4ef61129918f3b1fe6c4ee5a47e3b01381667cfc232e",
+    "article_urls": [
+      "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger",
+      "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+      "https://techcrunch.com/2026/12/09/rivians-answer-to-tesla-fsd-unlocks-an-investment-from-uber",
+      "https://www.cnbc.com/2026/12/08/binance-bitcoin-quantum-fears.html",
+      "https://techcrunch.com/2026/12/09/billionaire-investor-chamath-palihapitiya-is-betting-arizona-will-be-the-next-ai-data-center-hotspot",
+      "https://www.cnbc.com/2026/12/09/options-traders-see-historic-earnings-move-for-this-nvidia-linked-giant.html",
+      "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1796842900/zfs2uthwnqwgvrchx8ry.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
