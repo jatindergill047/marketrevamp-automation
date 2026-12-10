@@ -387,14 +387,22 @@ def main():
     for record in history.values():
         if not isinstance(record, dict):
             raise RuntimeError("Invalid publishing history record.")
-
-        if record.get("toronto_date") == today:
-            if record.get("status") in ("pending", "published"):
-                print(
-                    "A publishing attempt already exists "
-                    "for today. Skipping."
-                )
-                return
+        if record.get("toronto_date") != today:
+            continue
+        # Historic carousel records omitted media_kind. Only explicit Reel
+        # records are exempt from the *carousel's* daily publication gate.
+        # Unknown kinds fail closed; they must not authorize a second post.
+        kind = record.get("media_kind", "carousel")
+        if kind == "reel":
+            continue
+        if kind != "carousel":
+            raise RuntimeError("Unknown daily publishing media type; reconcile history")
+        status = record.get("status")
+        if status in ("pending", "published", "unknown") or record.get("publish_attempted_at"):
+            print("A carousel publishing attempt already exists for today. Skipping.")
+            return
+        if status not in ("failed",):
+            raise RuntimeError("Unrecognized daily carousel publishing state; reconcile history")
 
     # A distinct package for a later date must not reuse published articles.
     # But same-day publication is already idempotently handled above, so a
@@ -470,6 +478,7 @@ def main():
     print("Caption safety checks passed.")
 
     history[fingerprint] = {
+        "media_kind": "carousel",
         "status": "pending",
         "toronto_date": today,
         "created_at": int(time.time()),
