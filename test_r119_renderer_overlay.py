@@ -21,7 +21,6 @@ class OverlayTests(unittest.TestCase):
         self.assertIn('"frame_rate_fps": round(frame_rate, 3)', rendered)
         self.assertIn('"lead_headline_on_intro": True', rendered)
         self.assertIn("lead_headline=stories[0]", rendered)
-        self.assertIn("actual 30", rendered.lower()) if False else None
         self.assertEqual(HOOK_LINE, "Here's what's making headlines today.")
 
     def test_vehicle_robotics_datacenter_art_are_subject_specific(self):
@@ -46,6 +45,27 @@ class OverlayTests(unittest.TestCase):
                 Image.open(Path(folder)/"scene0.png").tobytes(),
                 Image.open(Path(folder)/"scene2.png").tobytes(),
             )
+
+    def test_speculative_source_requires_independent_original_reporting(self):
+        from test_r67_weekday_news import sample, NOW
+        from r67_weekday_news import review_package
+        data = sample()
+        risky = data["selected_stories"][0]
+        risky["requires_independent_support"] = True
+        with self.assertRaisesRegex(ValueError, "independent publisher coverage"):
+            review_package(data, set(), now=NOW)
+        risky["corroboration_status"] = "multiple_independent_reports"
+        risky["corroborating_reports"] = [{
+            "url": "https://example.org/another",
+            "title": "Duplicated same-source story"
+        }]
+        with self.assertRaisesRegex(ValueError, "independent publisher coverage"):
+            review_package(data, set(), now=NOW)
+        risky["corroborating_reports"] = [{
+            "url": "https://otherpublisher.com/independent-story",
+            "title": "Separate original publisher coverage"
+        }]
+        self.assertEqual(review_package(data, set(), now=NOW)["story_count"], 7)
 
     def test_intro_headline_changes_visual_card_without_changing_audio(self):
         with tempfile.TemporaryDirectory() as folder:
