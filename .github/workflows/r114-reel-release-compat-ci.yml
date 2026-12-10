@@ -81,7 +81,7 @@ jobs:
           sudo apt-get install -y ffmpeg
       - name: Overlay audited renderer onto exact pinned base, then run offline renderer and policy tests
         run: |
-          for file in reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py; do
+          for file in reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py r67_weekday_news.py r67_weekday_news.py; do
             cp "r119_renderer/$file" "reviewed/$file"
           done
           python -m compileall -q reviewed/reel_r72_review.py reviewed/reel_artwork.py reviewed/reel_bookends.py reviewed/reel_editorial_quality.py
