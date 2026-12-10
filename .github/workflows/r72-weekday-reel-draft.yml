@@ -107,7 +107,7 @@ jobs:
             cp "recovery-policy/r119_renderer/$file" "$file"
           done
           python -m compileall -q reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py r67_weekday_news.py
-          PYTHONPATH=recovery-policy:. python recovery-policy/test_r119_renderer_overlay.py
+          PYTHONPATH=.:recovery-policy python -m unittest -v test_r119_renderer_overlay
           echo "R119 reviewed 30 FPS and headline-first visual overlay loaded"
       - name: Fail-closed safety and format regression tests
         if: steps.local_day.outputs.run_review == 'true' && steps.recovery.outputs.run == 'recover'
