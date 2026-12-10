@@ -93,7 +93,9 @@ def validate_draft(qa, review, sources, video, history, *, now=None):
     require(qa.get("narration_style") == "source_headline_and_verbatim_context"
             and qa.get("spoken_source_prefixes") == 0
             and qa.get("subtitle_spelling_restored") is True
-            and qa.get("scene_pause_seconds") == 0.16,
+            and qa.get("scene_pause_seconds") == 0.16
+            and qa.get("lead_headline_on_intro") is True
+            and 29.5 <= float(qa.get("frame_rate_fps", 0)) <= 30.5,
             "Unreviewed Reel narration format or subtitle timing")
     candidates = review.get("stories")
     publishers = sources.get("stories")
