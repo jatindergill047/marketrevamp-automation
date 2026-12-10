@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - 'reel_daily_release_policy.py'
+      - 'reel_video_spec.py'
+      - 'reel_editorial_quality.py'
+      - 'reel_r84_publish_job.py'
+      - 'r119_renderer/**'
+      - 'test_r119_renderer_overlay.py'
+      - 'test_reel_video_spec.py'
       - 'reel_r114_attribution.py'
       - 'reel_r116_caption.py'
       - 'test_reel_daily_release_policy.py'
@@ -34,7 +40,7 @@ jobs:
       - name: Existing safety and updated R114 attribution tests
         run: |
           python -m compileall -q reel_daily_release_policy.py reel_r114_attribution.py reel_r116_caption.py
-          python -m unittest -v test_reel_daily_release_policy.py test_reel_r116_caption.py test_reel_r84_publish_job.py test_reel_r46_launch_gate.py test_reel_r49_first_live.py
+          python -m unittest -v test_reel_daily_release_policy.py test_reel_r116_caption.py test_reel_r84_publish_job.py test_reel_video_spec.py test_reel_r46_launch_gate.py test_reel_r49_first_live.py
           test "$REEL_UPLOAD_ENABLED" = false
           test "$INSTAGRAM_PUBLISH_ENABLED" = false
 
@@ -73,8 +79,13 @@ jobs:
           pip install -r reviewed/requirements.reel.txt
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
-      - name: Validate actual R72 generator output against revised R84 gates
+      - name: Overlay audited renderer onto exact pinned base, then run offline renderer and policy tests
         run: |
+          for file in reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py; do
+            cp "r119_renderer/$file" "reviewed/$file"
+          done
+          python -m compileall -q reviewed/reel_r72_review.py reviewed/reel_artwork.py reviewed/reel_bookends.py reviewed/reel_editorial_quality.py
+          (cd reviewed && PYTHONPATH=..:. python ../test_r119_renderer_overlay.py)
           PYTHONPATH=reviewed:. python -m unittest -v test_r114_renderer_compat.py
       - name: Download the historical December 5 draft if its GitHub artifact is still retained
         id: historical_artifact
@@ -117,39 +128,23 @@ jobs:
           produced_at = datetime.fromisoformat(sources["collected_at"])
           now = produced_at + timedelta(minutes=1)
           video = Path("r72_review/marketrevamp-r72-real-news-review-only.mp4")
-          validated = release_decision(
-              qa, review, sources, video,
-              history, activation=state, now=now)
-          assert len(validated["stories"]) == 7
-          assert len(validated["video_sha256"]) == 64
-          assert len(validated["fingerprint"]) == 64
-          assert validated["first_live"] is False
-          assert qa["spoken_source_prefixes"] == 0
-          assert all(s["source_url"] in validated["metadata"]["caption"]
-                     for s in validated["stories"])
-          assert len(validated["metadata"]["caption"]) <= 2200
-          assert validated["metadata"]["caption"].startswith("⚡ ")
-          caption = validated["metadata"]["caption"]
-          assert "Sources (same order):" in caption
-          source_start = caption.index("Sources (same order):")
-          for number, (story, url) in enumerate(zip(
-                  review["stories"], [s["source_url"] for s in review["stories"]]), 1):
-              assert f"{number}. {story['headline']}" in caption[:source_start]
-              assert f"{number}. {url}" in caption[source_start:]
-          assert len(caption.splitlines()[-1].split()) <= 5
-          # The actual up-to-date published history MUST reject this old MP4.
           from reel_r46_launch_gate import ReleaseBlocked
+          # The Dec 5 historical artifact is 12 FPS. The NEW production gate
+          # must REFUSE it, even when its original stories and history pass.
           try:
               release_decision(qa, review, sources, video,
-                               current_history, activation=state, now=now)
+                               history, activation=state, now=now)
           except ReleaseBlocked as error:
-              assert "Previously published article" in str(error) or "pending" in str(error)
-              print("R116_REAL_MP4_DUPLICATE_SAFEGUARD_CONFIRMED", str(error))
+              assert "Unreviewed Reel narration format" in str(error)
+              print("R119_LEGACY_12FPS_RELEASE_REJECTED", str(error))
           else:
-              raise AssertionError("Historical published Reel was eligible for duplicate release")
-          print("R116_HISTORICAL_MP4_CAPTION_VALID_NO_API_CALLS",
-                qa["toronto_date"], qa["duration_seconds"],
-                len(validated["metadata"]["caption"]))
+              raise AssertionError("Old R72 artifact escaped the R119 frame-rate gate")
+          # Reconstructed historical story/URL integrity is still verified.
+          assert len(review["stories"]) == 7
+          assert len(set(s["source_url"] for s in review["stories"])) == 7
+          assert all(s["source_url"] in qa["source_links"] for s in review["stories"])
+          assert str(qa["toronto_date"]) == "2026-12-05"
+          print("R119_HISTORICAL_ARTIFACT_SAFE_NO_API_CALLS")
           PY
           test "$REEL_UPLOAD_ENABLED" = false
           test "$INSTAGRAM_PUBLISH_ENABLED" = false
