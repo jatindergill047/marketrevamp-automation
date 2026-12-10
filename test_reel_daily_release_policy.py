@@ -87,6 +87,7 @@ def fixtures():
         "spoken_source_prefixes": 0,
         "subtitle_spelling_restored": True,
         "scene_pause_seconds": 0.16,
+        "frame_rate_fps": 30.0, "lead_headline_on_intro": True,
         "source_links": urls,
     }
     return qa, pending, sources
@@ -237,6 +238,26 @@ class AutomatedReleasePolicyTests(unittest.TestCase):
                     f"According to the reporting publisher, {headline}."))
         with self.assertRaisesRegex(ReleaseBlocked, "duplicates"):
             self.prepare()
+
+    def test_source_linked_intro_and_30fps_are_mandatory(self):
+        self.prepare()
+        self.qa["frame_rate_fps"] = 12
+        with self.assertRaisesRegex(ReleaseBlocked, "Unreviewed Reel narration"):
+            self.prepare()
+        self.qa["frame_rate_fps"] = 30
+        self.qa["lead_headline_on_intro"] = False
+        with self.assertRaisesRegex(ReleaseBlocked, "Unreviewed Reel narration"):
+            self.prepare()
+
+    def test_fed_rate_hike_duplicate_is_rejected_but_cut_is_distinct(self):
+        from reel_editorial_quality import same_reel_event
+        a = "Fed rate hike December 2026 outlook"
+        b = "Fed December interest rate hike impact on borrowers"
+        other = "Fed December interest rate cut impact on borrowers"
+        self.assertTrue(same_reel_event(a, b))
+        self.assertFalse(same_reel_event(a, other))
+        self.assertFalse(same_reel_event(
+            "Fed January interest rate hike outlook", b))
 
     def test_headline_first_with_visual_and_caption_publisher_credit_passes(self):
         metadata, stories = self.prepare()
