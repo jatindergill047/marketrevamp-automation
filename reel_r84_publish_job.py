@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 from publish_instagram import api_request, load_history, save_history
 from reel_daily_release_policy import release_decision
 from reel_r49_first_live import publish_once
+from reel_video_spec import validate_instagram_video
 
 TORONTO = ZoneInfo("America/Toronto")
 ROOT = Path("r84_release")
@@ -47,6 +48,9 @@ def release_data(*, mode, activation, history, expected_sha=""):
     video = REVIEW / "marketrevamp-r72-real-news-review-only.mp4"
     if not video.is_file():
         raise RuntimeError("R72 real news video artifact missing")
+    measured = validate_instagram_video(video)
+    if abs(float(qa.get("frame_rate_fps", 0)) - measured["fps"]) > 0.5:
+        raise RuntimeError("R72 QA frame rate does not match actual video")
     if mode == "first" and expected_sha != exact_media(video):
         raise RuntimeError("First Reel approved video hash does not match")
     # This never trusts flags carried by the review artifact as publication
