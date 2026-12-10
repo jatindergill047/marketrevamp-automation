@@ -32,11 +32,11 @@ def _visual_headline(headline):
 def _subject(headline):
     """Explicit non-claiming visual subjects from source-verified headlines."""
     t = str(headline or "")
-    if re.search(r"\\b(?:rivian|tesla|uber|zoox|robotaxi|robotaxis|self.driving|autonomous driving|driverless|electric vehicles?|cars?|automotive|vehicles?|fsd)\\b", t, re.I):
+    if re.search(r"\b(?:rivian|tesla|uber|zoox|robotaxi|robotaxis|self.driving|autonomous driving|driverless|electric vehicles?|cars?|automotive|vehicles?|fsd)\b", t, re.I):
         return "vehicle"
-    if re.search(r"\\b(?:robot|robots|robotics|humanoid)\\b", t, re.I):
+    if re.search(r"\b(?:robot|robots|robotics|humanoid)\b", t, re.I):
         return "robotics"
-    if re.search(r"\\b(?:data.cent(?:er|re)|cloud infrastructure|server farms?)\\b", t, re.I):
+    if re.search(r"\b(?:data.cent(?:er|re)|cloud infrastructure|server farms?)\b", t, re.I):
         return "datacenter"
     return None
 
