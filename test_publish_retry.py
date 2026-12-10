@@ -161,6 +161,83 @@ class PublishRetryTests(unittest.TestCase):
             api.assert_not_called()
         self.assertEqual(self.saved, [])
 
+    def test_verified_same_day_reel_does_not_block_different_carousel(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("America/Toronto")).date().isoformat()
+        self.history.write_text(json.dumps({
+            "already-live-reel": {
+                "media_kind": "reel", "status": "published",
+                "toronto_date": today, "instagram_media_id": "12345",
+                "article_urls": ["https://example.com/reel-only"],
+                "instagram_readback_verified": True,
+            }
+        }), encoding="utf-8")
+        calls = []
+        def fake_api(method, endpoint, token, payload=None):
+            calls.append(endpoint)
+            return {"id": "CAROUSEL_LIVE" if endpoint.endswith("/media_publish")
+                    else f"CONTAINER_{len(calls)}"}
+        with patch.object(publisher, "api_request", fake_api):
+            publisher.main()
+        record = self.saved[-1][next(k for k in self.saved[-1]
+                                    if k != "already-live-reel")]
+        self.assertEqual(record["media_kind"], "carousel")
+        self.assertEqual(record["status"], "published")
+        self.assertEqual(sum(k.endswith("/media_publish") for k in calls), 1)
+        # Replaying an identical carousel must remain fully idempotent.
+        with patch.object(publisher, "api_request") as no_api:
+            publisher.main()
+            no_api.assert_not_called()
+
+    def test_same_day_reel_does_not_override_cross_media_article_reuse(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("America/Toronto")).date().isoformat()
+        self.history.write_text(json.dumps({
+            "prior-reel": {
+                "media_kind": "reel", "status": "published",
+                "toronto_date": today,
+                "article_urls": ["https://example.com/story0"]
+            }
+        }), encoding="utf-8")
+        with patch.object(publisher, "api_request") as api:
+            with self.assertRaisesRegex(RuntimeError, "previously published"):
+                publisher.main()
+            api.assert_not_called()
+
+    def test_unknown_media_kind_or_unknown_carousel_state_fails_closed(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("America/Toronto")).date().isoformat()
+        for media_kind, status in (("mystery", "published"),
+                                   ("carousel", "broken")):
+            with self.subTest(media_kind=media_kind, status=status):
+                self.history.write_text(json.dumps({
+                    "ambiguous": {
+                        "media_kind": media_kind, "status": status,
+                        "toronto_date": today, "article_urls": [],
+                    }
+                }), encoding="utf-8")
+                with patch.object(publisher, "api_request") as api:
+                    with self.assertRaisesRegex(RuntimeError, "reconcile history"):
+                        publisher.main()
+                    api.assert_not_called()
+
+    def test_legacy_carousel_without_media_kind_still_blocks_second_one(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("America/Toronto")).date().isoformat()
+        self.history.write_text(json.dumps({
+            "old-carousel": {
+                "status": "published", "toronto_date": today,
+                "article_urls": ["https://example.com/other"]
+            }
+        }), encoding="utf-8")
+        with patch.object(publisher, "api_request") as api:
+            publisher.main()
+            api.assert_not_called()
+
     def test_unknown_existing_status_blocks(self):
         with patch.object(publisher, "api_request") as api:
             import hashlib
