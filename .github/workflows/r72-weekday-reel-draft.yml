@@ -99,6 +99,16 @@ jobs:
           pip install -r requirements.reel.txt
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Apply independently reviewed R119 renderer files to pinned R107 base
+        if: steps.local_day.outputs.run_review == 'true' && steps.recovery.outputs.run == 'recover'
+        run: |
+          for file in reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py; do
+            test -s "recovery-policy/r119_renderer/$file"
+            cp "recovery-policy/r119_renderer/$file" "$file"
+          done
+          python -m compileall -q reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py
+          PYTHONPATH=recovery-policy:. python recovery-policy/test_r119_renderer_overlay.py
+          echo "R119 reviewed 30 FPS and headline-first visual overlay loaded"
       - name: Fail-closed safety and format regression tests
         if: steps.local_day.outputs.run_review == 'true' && steps.recovery.outputs.run == 'recover'
         run: |
@@ -150,6 +160,8 @@ jobs:
           assert qa['subtitle_spelling_restored'] is True
           assert qa['dimensions']=='1080x1920'
           assert qa['video_codec']=='h264' and qa['audio_codec']=='aac'
+          assert 29.5 <= qa['frame_rate_fps'] <= 30.5
+          assert qa['lead_headline_on_intro'] is True
           assert 45 <= qa['duration_seconds'] <= 90
           assert len(set(qa['source_links'])) == 7
           for field in ('editorial_approved','published','cloudinary_uploaded','instagram_published'):
