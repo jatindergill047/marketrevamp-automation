@@ -102,11 +102,11 @@ jobs:
       - name: Apply independently reviewed R119 renderer files to pinned R107 base
         if: steps.local_day.outputs.run_review == 'true' && steps.recovery.outputs.run == 'recover'
         run: |
-          for file in reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py; do
+          for file in reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py r67_weekday_news.py r67_weekday_news.py; do
             test -s "recovery-policy/r119_renderer/$file"
             cp "recovery-policy/r119_renderer/$file" "$file"
           done
-          python -m compileall -q reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py
+          python -m compileall -q reel_r72_review.py reel_artwork.py reel_bookends.py reel_editorial_quality.py r67_weekday_news.py
           PYTHONPATH=recovery-policy:. python recovery-policy/test_r119_renderer_overlay.py
           echo "R119 reviewed 30 FPS and headline-first visual overlay loaded"
       - name: Fail-closed safety and format regression tests
