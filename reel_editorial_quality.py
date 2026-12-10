@@ -27,8 +27,33 @@ def event_groups(headline):
             if any(re.search(pattern, value) for pattern in phrases)}
 
 
+_FED = re.compile(r"\b(?:fed|federal reserve|fomc)\b", re.I)
+_RATES = re.compile(r"\b(?:interest rates?|rate hikes?|rate cuts?)\b", re.I)
+_HIKE = re.compile(r"\b(?:hike|hikes|hiked|raise|raises|raised|raising|increase|increases|increased|higher borrowing costs)\b", re.I)
+_CUT = re.compile(r"\b(?:cut|cuts|cutting|reduce|reduces|reduced|lower borrowing costs)\b", re.I)
+_MONTH = re.compile(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\b", re.I)
+
+
+def _same_fed_rate_event(first, second):
+    """Catch alternate-angle Fed decision coverage without merging opposing events.
+
+    Avoid treating all macro headlines as duplicate: direction and explicit
+    calendar months must match. Different issuer or non-rate Fed coverage
+    is not enough. This guards the Dec 7 duplicated rate-hike event.
+    """
+    a, b = str(first or ""), str(second or "")
+    if not (_FED.search(a) and _FED.search(b) and
+            _RATES.search(a) and _RATES.search(b)):
+        return False
+    a_months = {m.casefold() for m in _MONTH.findall(a)}
+    b_months = {m.casefold() for m in _MONTH.findall(b)}
+    if a_months and b_months and a_months.isdisjoint(b_months):
+        return False
+    return any(x.search(a) and x.search(b) for x in (_HIKE, _CUT))
+
+
 def same_reel_event(first, second):
-    if same_event(first, second):
+    if same_event(first, second) or _same_fed_rate_event(first, second):
         return True
     a = str(first or "").casefold()
     b = str(second or "").casefold()
