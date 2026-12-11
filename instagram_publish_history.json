@@ -977,7 +977,7 @@
   },
   "b02dee0a15796d83d4fbb74fd73ca197c1a4e633ba53514194ac4b527d034bcb": {
     "media_kind": "carousel",
-    "status": "pending",
+    "status": "failed",
     "toronto_date": "2026-12-11",
     "created_at": 1797026038,
     "article_urls": [
@@ -998,6 +998,7 @@
       "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797026003/y5htdxmosednhwfcbnlf.png",
       "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797026004/acu1644ils53hvdnkozq.png"
     ],
-    "instagram_container_id": null
+    "instagram_container_id": null,
+    "failed_at": 1797026040
   }
 }
