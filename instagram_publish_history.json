@@ -1000,5 +1000,25 @@
     ],
     "instagram_container_id": null,
     "failed_at": 1797026040
+  },
+  "8d9cdb809d218ae6ed9647b28ca49ba304f5826328f324420a15ecb25fc560d3": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-12",
+    "created_at": 1797125903,
+    "release_fingerprint": "8d9cdb809d218ae6ed9647b28ca49ba304f5826328f324420a15ecb25fc560d3",
+    "video_sha256": "ea13502c1ee4a509902dcfc90e14f89c3011b52835dc0eec1ab483f792a53869",
+    "article_urls": [
+      "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers",
+      "https://techcrunch.com/2026/12/12/can-rivians-adventurous-spirit-survive-the-robotaxi-era",
+      "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+      "https://www.cnbc.com/investingclub/2026/12/12/ai-financing-fears-and-a-hawkish-fed-hammer-stocks-heres-what-were-buying-and-selling.html",
+      "https://www.cnbc.com/make-it/2026/12/12/principal-outage-401k-access-industry-regulations-concerns.html",
+      "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers",
+      "https://arstechnica.com/staff/2026/12/ars-is-looking-to-hire-a-senior-ai-reporter-apply-if-thats-you"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1797125902/aqi0qwoefy7jcty5pysi.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
