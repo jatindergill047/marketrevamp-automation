@@ -1046,5 +1046,30 @@
     ],
     "instagram_container_id": null,
     "failed_at": 1797386168
+  },
+  "26ee5b1c04604e4f1a6b1803479b99c011b36a4ee49161b38722092c697cabeb": {
+    "media_kind": "carousel",
+    "status": "pending",
+    "toronto_date": "2026-12-16",
+    "created_at": 1797458703,
+    "article_urls": [
+      "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+      "https://www.bbc.co.uk/news/articles/c3pw4glkp202o",
+      "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+      "https://www.cnbc.com/2026/12/16/trump-crypto-world-liberty-financial-losses.html",
+      "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools",
+      "https://www.bbc.co.uk/news/articles/cr782p8756ggo",
+      "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us"
+    ],
+    "image_urls": [
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797458653/hxqd05vajix1nsakschi.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797458654/ibs11krhdxfhyj5dtmcw.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797458655/n5h5nn3palvj5gz9cag5.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797458656/zangqjxx48tlxxdkbthg.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797458657/nnu5e7e3btbwitehvn97.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797458657/qgujdxtulntpovxed5qk.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797458658/cjnlw6zs0mqh1blvyesq.png"
+    ],
+    "instagram_container_id": null
   }
 }
