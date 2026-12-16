@@ -1020,5 +1020,30 @@
     "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1797125902/aqi0qwoefy7jcty5pysi.mp4",
     "instagram_container_id": null,
     "instagram_media_id": null
+  },
+  "02dc7522789f2e5e266c4a6788d5bd206459e792741bf8a849d288dcebe53850": {
+    "media_kind": "carousel",
+    "status": "pending",
+    "toronto_date": "2026-12-15",
+    "created_at": 1797386166,
+    "article_urls": [
+      "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation",
+      "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control",
+      "https://www.cnbc.com/2026/12/15/wisdomtree-tokenized-etf-sec-no-action-letter.html",
+      "https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
+      "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster",
+      "https://www.cnbc.com/investingclub/2026/12/15/how-falling-oil-prices-can-take-pressure-off-the-fed-and-help-stocks.html",
+      "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem"
+    ],
+    "image_urls": [
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797386140/xgn7qnjcat9cfq1aol1i.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797386141/xfuwx6bdfekeb2wkjvgg.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797386142/zmaayz5q9lyaqzpeosef.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797386142/wrjy9rrasozbk6pl9y0n.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797386143/fu27gtobpch2hsb0deoq.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797386143/wvmhjiszu6ypatfzjcjy.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797386143/acwmbkedosf3ihbypm8d.png"
+    ],
+    "instagram_container_id": null
   }
 }
