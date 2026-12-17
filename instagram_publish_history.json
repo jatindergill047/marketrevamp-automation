@@ -1072,5 +1072,30 @@
     ],
     "instagram_container_id": null,
     "failed_at": 1797458705
+  },
+  "e05d167d26d50c1ecda45941c82062a72e181c85f14cba5bd57db0b16d6588a1": {
+    "media_kind": "carousel",
+    "status": "pending",
+    "toronto_date": "2026-12-16",
+    "created_at": 1797475346,
+    "article_urls": [
+      "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive",
+      "https://www.bbc.co.uk/news/articles/c3pw4glkp202o",
+      "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
+      "https://www.cnbc.com/2026/12/16/trump-crypto-world-liberty-financial-losses.html",
+      "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools",
+      "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+      "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop"
+    ],
+    "image_urls": [
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797475313/ayfqvwhf2ujr4xokgx44.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797475314/q1motiuyq6f3fynia0lq.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797475315/yorywyryc007tnaiqfbc.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797475315/vd44jm03yzr0pzbsstbm.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797475316/iyts0ahrwqm6kcwfbjqk.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797475317/cd8twgsjf5xqspjxscym.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797475318/hgxqwajh8rutkmjqofzo.png"
+    ],
+    "instagram_container_id": null
   }
 }
