@@ -1124,5 +1124,30 @@
     ],
     "instagram_container_id": null,
     "failed_at": 1797540899
+  },
+  "979e7b6ca0e68802b7323513025804028fce750a6007a8ed2b673f8902c085a8": {
+    "media_kind": "carousel",
+    "status": "pending",
+    "toronto_date": "2026-12-17",
+    "created_at": 1797552715,
+    "article_urls": [
+      "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive",
+      "https://www.bbc.co.uk/news/articles/c3pw4glkp202o",
+      "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+      "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html",
+      "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html",
+      "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o",
+      "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory"
+    ],
+    "image_urls": [
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797552683/m7itotlfxfrsvrpbhpab.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797552683/mj8wwqbtsivz83ib4afg.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797552684/ujd9obpswp04wzmqtcfu.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797552685/bquv5kcxhrhm4kv1ksf3.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797552686/yc7iqzofsmlvuudcsewz.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797552686/bfavrm8asqdli1anasyc.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797552687/sg5cfcnmxievtzxa3azj.png"
+    ],
+    "instagram_container_id": null
   }
 }
