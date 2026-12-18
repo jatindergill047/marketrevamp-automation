@@ -1150,5 +1150,30 @@
     ],
     "instagram_container_id": null,
     "failed_at": 1797552716
+  },
+  "7a7212e7e57617e311142cae733707a93c125199d8f49669eceb663e7e64e08c": {
+    "media_kind": "carousel",
+    "status": "pending",
+    "toronto_date": "2026-12-18",
+    "created_at": 1797629365,
+    "article_urls": [
+      "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+      "https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation",
+      "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+      "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
+      "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration",
+      "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
+      "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt"
+    ],
+    "image_urls": [
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797629324/cnsgwj84aaxp40sv9nr8.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797629325/uwszov4dqricxnm1kq2n.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797629326/b6lj8odisxqetobrjw96.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797629327/hyrdnkwt9bdbulpwpcmy.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797629328/weesvahwvar0hlajq4bt.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797629329/ayiyni4rlf9pl6npqa3v.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797629330/tdna5tznqafkdtdwafl0.png"
+    ],
+    "instagram_container_id": null
   }
 }
