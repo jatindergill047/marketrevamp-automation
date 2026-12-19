@@ -1176,5 +1176,30 @@
     ],
     "instagram_container_id": null,
     "failed_at": 1797629367
+  },
+  "210e29e87797d51ec9a692a18aeb78a756f5e2cc88da8b1b5cafed7a9ce3945c": {
+    "media_kind": "carousel",
+    "status": "pending",
+    "toronto_date": "2026-12-18",
+    "created_at": 1797641210,
+    "article_urls": [
+      "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
+      "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
+      "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+      "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
+      "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+      "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration",
+      "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it"
+    ],
+    "image_urls": [
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797641171/ph36bpj8id47jokeobja.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797641171/c5a4hixllq1dattkqpab.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797641172/nlcwpndrkx544olnucif.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797641172/i8mzy5m7fb18uod2808d.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797641172/rjaicwbhp1wjlw29ykst.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797641173/yxlvlmieynl0bxhgvutw.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797641173/nxutj3nxk2smd6njn0we.png"
+    ],
+    "instagram_container_id": null
   }
 }
