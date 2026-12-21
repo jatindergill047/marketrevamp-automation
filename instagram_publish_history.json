@@ -1003,7 +1003,7 @@
   },
   "8d9cdb809d218ae6ed9647b28ca49ba304f5826328f324420a15ecb25fc560d3": {
     "media_kind": "reel",
-    "status": "pending",
+    "status": "failed",
     "toronto_date": "2026-12-12",
     "created_at": 1797125903,
     "release_fingerprint": "8d9cdb809d218ae6ed9647b28ca49ba304f5826328f324420a15ecb25fc560d3",
@@ -1019,7 +1019,10 @@
     ],
     "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1797125902/aqi0qwoefy7jcty5pysi.mp4",
     "instagram_container_id": null,
-    "instagram_media_id": null
+    "instagram_media_id": null,
+    "failed_at": 1797815226,
+    "failure_stage": "prepublication_instagram_media_creation_auth_401",
+    "reconciliation_note": "Safe prepublication failure: R84 run 49052051720 received HTTP 401 during initial Instagram /media container creation. No media/container ID, no irreversible publish attempt. Read-only verified account media inventory run 50705194770 confirmed no Instagram media after Toronto Dec 10. Record retained; no replay of Dec 12 media."
   },
   "02dc7522789f2e5e266c4a6788d5bd206459e792741bf8a849d288dcebe53850": {
     "media_kind": "carousel",
