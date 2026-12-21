@@ -35,6 +35,8 @@ jobs:
           python-version: '3.12'
       - name: Install pinned, minimal API client dependency
         run: python -m pip install 'requests==2.34.2'
+      - name: Validate the safety of read-only inventory offline
+        run: python -m unittest -v test_r121_instagram_inventory.py
       - name: Verify Instagram access token and bound account with GET only
         run: |
           python - <<'PY'
@@ -65,3 +67,5 @@ jobs:
           print("Account: @marketrevampdaily")
           print("No publishing, editing, history changes, or uploads performed.")
           PY
+      - name: Check recent Instagram media without publishing or changing history
+        run: python r121_instagram_inventory.py
