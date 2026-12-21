@@ -1205,5 +1205,30 @@
     ],
     "instagram_container_id": null,
     "failed_at": 1797641212
+  },
+  "e3c4775ed8d7266e85e2626507d063e1621dcef193126ed8f9bf38c96b824a16": {
+    "media_kind": "carousel",
+    "status": "pending",
+    "toronto_date": "2026-12-21",
+    "created_at": 1797880494,
+    "article_urls": [
+      "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence",
+      "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service",
+      "https://www.cnbc.com/2026/12/21/solar-rebound-2027-favorite-stocks.html",
+      "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html",
+      "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
+      "https://www.cnbc.com/investingclub/2026/12/21/were-buying-more-shares-of-our-other-2-financial-stocks.html",
+      "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo"
+    ],
+    "image_urls": [
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797880437/gaksn47ttx5qro8dknlm.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797880438/td8f0hk7gddkclmxxrqk.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797880439/vxetmjz6fo5kz1pyrdc3.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797880440/nasqgxcwoivuaqzihte4.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797880441/wohxnfzjhtazalar2bz0.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797880442/c9fiefs2j0dqqyunmyik.png",
+      "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1797880443/iywqfdkfiab4jkk85cj2.png"
+    ],
+    "instagram_container_id": null
   }
 }
