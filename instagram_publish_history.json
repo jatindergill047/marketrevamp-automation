@@ -1233,5 +1233,25 @@
     "publish_attempted_at": 1797880538,
     "instagram_media_id": "18147815446623289",
     "published_at": 1797880545
+  },
+  "44a3d9b82857f25c6fdf136f975e4607ce70a69141dc3ff728b9865c9a493834": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-22",
+    "created_at": 1797963644,
+    "release_fingerprint": "44a3d9b82857f25c6fdf136f975e4607ce70a69141dc3ff728b9865c9a493834",
+    "video_sha256": "99606b649cca0627732d39b40865a48e457f6129fda0aa0b18f8189c402aa221",
+    "article_urls": [
+      "https://www.bbc.co.uk/news/articles/cwm22n3r0575o",
+      "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+      "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad",
+      "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out",
+      "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros",
+      "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1797963639/jrpnpwr1jzgggrikchjr.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
