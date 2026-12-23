@@ -1288,5 +1288,25 @@
     "publish_attempted_at": 1797976122,
     "instagram_media_id": "17997989130073834",
     "published_at": 1797976128
+  },
+  "68a0d46f4dcda0f016b25105d89ba5944868f3f6fa28083702f9bb5f23cfeaa9": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-23",
+    "created_at": 1798048726,
+    "release_fingerprint": "68a0d46f4dcda0f016b25105d89ba5944868f3f6fa28083702f9bb5f23cfeaa9",
+    "video_sha256": "09cfea254293c0c3eb41bc3026f444eef165a12489df513e73c519c478a9e50d",
+    "article_urls": [
+      "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
+      "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+      "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+      "https://arstechnica.com/tech-policy/2026/12/we-found-the-crypto-wallets-used-to-funnel-hundreds-of-millions-to-trump-and-his-sons",
+      "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off",
+      "https://techcrunch.com/2026/12/23/inside-lucids-race-to-mass-produce-robotaxis-for-uber",
+      "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1798048725/irxembukxyzskb1h0wvx.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
