@@ -1343,5 +1343,25 @@
     "publish_attempted_at": 1798062868,
     "instagram_media_id": "18000202737078045",
     "published_at": 1798062874
+  },
+  "985d7c381f0d1e9fa58c699a872f6c4f66018028ad63c548d505b1d9c1333ad8": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-24",
+    "created_at": 1798133412,
+    "release_fingerprint": "985d7c381f0d1e9fa58c699a872f6c4f66018028ad63c548d505b1d9c1333ad8",
+    "video_sha256": "874822b951d41c323a9f503ff17bab9d2b91a2c457caa6a461bdc5eb73f9b4e2",
+    "article_urls": [
+      "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude",
+      "https://www.bbc.co.uk/news/articles/cqdrrd642v36o",
+      "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+      "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
+      "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
+      "https://www.bbc.co.uk/news/articles/crpddvjpyx50o",
+      "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1798133411/dun08qjxdzipak7wgbt7.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
