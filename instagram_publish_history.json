@@ -1370,5 +1370,25 @@
     "instagram_readback_verified": true,
     "instagram_permalink": "https://www.instagram.com/reel/DhVvjS1BdWq/",
     "instagram_verified_at": 1798133488
+  },
+  "f87a68e83145b67987f7ef5ec6941f45de8e4d55ad371275e8b17ca1e9775339": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-26",
+    "created_at": 1798314366,
+    "release_fingerprint": "f87a68e83145b67987f7ef5ec6941f45de8e4d55ad371275e8b17ca1e9775339",
+    "video_sha256": "013adb35500891ba9de895bf49aedd16e3014b4f0846fdc8e158b218e06e14bf",
+    "article_urls": [
+      "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents",
+      "https://techcrunch.com/2026/12/26/the-17-top-automotive-transportation-space-and-defense-tech-startups-from-disrupt-startup-battlefield",
+      "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+      "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+      "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back",
+      "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+      "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1798314365/dfuz4dfysmmzp4etazks.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
