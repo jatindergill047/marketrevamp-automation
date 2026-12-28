@@ -1397,5 +1397,25 @@
     "instagram_readback_verified": true,
     "instagram_permalink": "https://www.instagram.com/reel/DhbIsiHsEhT/",
     "instagram_verified_at": 1798314421
+  },
+  "62c6b4a6e9c8c30152e1d5c81e3097dc93151780c6ead592ceb819ca5e0602e5": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-28",
+    "created_at": 1798484584,
+    "release_fingerprint": "62c6b4a6e9c8c30152e1d5c81e3097dc93151780c6ead592ceb819ca5e0602e5",
+    "video_sha256": "4593835f9aec977ac7a006023afd83ad6eecf28ee2cc6146a88117a04032c67f",
+    "article_urls": [
+      "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
+      "https://techcrunch.com/2026/12/28/the-20-top-cybersecurity-government-legal-and-regulatory-startups-from-disrupt-startup-battlefield",
+      "https://www.cnbc.com/investingclub/2026/12/28/cuba-strike-chip-stocks-and-initiations-its-a-busy-monday-for-investors.html",
+      "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "https://techcrunch.com/2026/12/28/the-16-top-e-commerce-retail-marketing-advertising-entertainment-and-media-startups-from-disrupt-startup-battlefield",
+      "https://www.cnbc.com/2026/12/28/when-to-reduce-401k-contributions.html",
+      "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1798484583/w2ki1wuq9yue5yivkpms.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
