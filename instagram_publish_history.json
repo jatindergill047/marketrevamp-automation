@@ -1455,7 +1455,7 @@
   },
   "8c821a8b5c426cda1293b0f0f0eb6b7003c1516ac0abc3e5228606fb0b8bdf6c": {
     "media_kind": "carousel",
-    "status": "pending",
+    "status": "published",
     "toronto_date": "2026-12-30",
     "created_at": 1798667832,
     "article_urls": [
@@ -1477,6 +1477,8 @@
       "https://res.cloudinary.com/y0ln6ixr/image/upload/f_jpg/v1798667801/kuzfkpl52nglhevtf5wh.png"
     ],
     "instagram_container_id": "18142284541801321",
-    "publish_attempted_at": 1798667860
+    "publish_attempted_at": 1798667860,
+    "instagram_media_id": "18084753611418908",
+    "published_at": 1798667865
   }
 }
