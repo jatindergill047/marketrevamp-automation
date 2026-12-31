@@ -1501,6 +1501,11 @@
     "instagram_container_id": "18142296883801321",
     "instagram_media_id": "18136436341698229",
     "publish_attempted_at": 1798675780,
-    "published_at": 1798675787
+    "published_at": 1798675787,
+    "template_version": "R72",
+    "release_mode": "daily",
+    "instagram_readback_verified": true,
+    "instagram_permalink": "https://www.instagram.com/reel/Dhl562ahIMN/",
+    "instagram_verified_at": 1798675788
   }
 }
