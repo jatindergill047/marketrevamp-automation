@@ -1480,5 +1480,25 @@
     "publish_attempted_at": 1798667860,
     "instagram_media_id": "18084753611418908",
     "published_at": 1798667865
+  },
+  "5bea9130bb226ed4d6a27930497257eafec0b97444b241a299c1f02a969855c3": {
+    "media_kind": "reel",
+    "status": "pending",
+    "toronto_date": "2026-12-30",
+    "created_at": 1798675694,
+    "release_fingerprint": "5bea9130bb226ed4d6a27930497257eafec0b97444b241a299c1f02a969855c3",
+    "video_sha256": "4bc71485978bd0b8157532ac2307ee80d271282c0b586a6d7810e23ca55583c0",
+    "article_urls": [
+      "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+      "https://techcrunch.com/2026/12/30/the-21-top-fintech-proptech-smart-cities-startups-from-disrupt-startup-battlefield",
+      "https://www.cnbc.com/investingclub/2026/12/30/elon-musk-disputes-a-new-york-times-article-thats-pressuring-spacex-stock.html",
+      "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
+      "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors",
+      "https://techcrunch.com/2026/12/29/the-18-top-logistics-and-industrial-startups-from-disrupt-startup-battlefield",
+      "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do"
+    ],
+    "video_url": "https://res.cloudinary.com/y0ln6ixr/video/upload/v1798675691/elbldwcz3bw9ejk6wua0.mp4",
+    "instagram_container_id": null,
+    "instagram_media_id": null
   }
 }
